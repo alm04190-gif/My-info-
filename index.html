@@ -1,499 +1,419 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All In One | Parvez</title>
-    
-    <!-- Icons & Fonts -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All In One · Parvez</title>
+<meta name="description" content="All In One — giveaways, tech news, bots & community. Everything worth sharing, all in one place.">
 
-        html {
-            scroll-behavior: smooth;
-        }
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            overflow-y: auto;
-            -webkit-font-smoothing: antialiased;
-        }
+<style>
+:root{
+  --bg:#050609;
+  --surface:rgba(255,255,255,0.045);
+  --surface-2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.09);
+  --border-hi:rgba(255,255,255,0.2);
+  --text:#f4f6fb;
+  --muted:#9aa6b8;
+  --faint:#5f6b7e;
+  --sky:#38bdf8;
+  --violet:#a78bfa;
+  --emerald:#34d399;
+  --amber:#fbbf24;
+  --radius:20px;
+  --radius-sm:14px;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --grad:linear-gradient(120deg,#38bdf8,#a78bfa 55%,#22d3ee);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(56,189,248,.3);color:#fff}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#070809}
+::-webkit-scrollbar-thumb{background:#1e2530;border-radius:8px}
 
-        /* ===================================================
-           1. ORIGINAL SMOOTH TERMINAL PRELOADER (FADE TO BLACK -> SLOW OPEN)
-           =================================================== */
-        #preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #050505;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.8s ease-out;
-        }
+/* ===== STATIC BACKGROUND (no animation, GPU-light) ===== */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(520px 520px at 8% -4%, rgba(14,165,233,.16), transparent 62%),
+    radial-gradient(480px 480px at 98% 38%, rgba(124,58,237,.14), transparent 62%),
+    radial-gradient(420px 420px at 22% 104%, rgba(6,182,212,.10), transparent 62%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,#000 25%,transparent 80%);
+  mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,#000 25%,transparent 80%);
+}
 
-        .terminal-window {
-            width: 90%;
-            max-width: 480px;
-            background: #0d0f14;
-            border-radius: 10px;
-            border: 1px solid #262930;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
-            overflow: hidden;
-            transform: scale(0.7);
-            opacity: 0;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease-out;
-        }
+/* ===== PRELOADER ===== */
+#preloader{position:fixed;inset:0;z-index:9999;background:#040506;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease-out}
+.term{width:90%;max-width:440px;background:#0a0c11;border:1px solid #1c1f27;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;transform:scale(.85);opacity:0;transition:transform .5s var(--ease),opacity .4s}
+.term.show{transform:scale(1);opacity:1}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 15px;background:#12151b;border-bottom:1px solid #1c1f27}
+.dot{width:11px;height:11px;border-radius:50%}.dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+.term-title{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#56606f}
+.term-body{padding:18px 20px;min-height:176px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.85;color:#22c55e;white-space:pre-wrap}
+.cursor{display:inline-block;width:8px;height:15px;background:#22c55e;margin-left:2px;animation:blink 1s step-end infinite;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
 
-        .terminal-window.show-terminal {
-            transform: scale(1);
-            opacity: 1;
-        }
+/* ===== LAYOUT ===== */
+.wrap{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:0 20px}
+#main{opacity:0;transition:opacity .8s ease-in;padding-bottom:50px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.sec{margin-top:44px}
+.sec-head{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.sec-no{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--sky);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);padding:3px 9px;border-radius:8px}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
 
-        .terminal-header {
-            background: #181b22;
-            padding: 10px 15px;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            border-bottom: 1px solid #262930;
-        }
+/* ===== HERO (logo left + text right) ===== */
+.hero{padding:58px 0 4px;text-align:left}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.logo-box{position:relative;width:80px;height:80px;flex-shrink:0;border-radius:50%;padding:3px;background:conic-gradient(from 140deg,var(--sky),var(--violet),var(--emerald),var(--sky))}
+.logo{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#0a0c11;display:block}
+.status-dot{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:var(--emerald);border:3px solid var(--bg);box-shadow:0 0 12px rgba(52,211,153,.7)}
+.brand-text{min-width:0}
+.name-row{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.name{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.05;background:linear-gradient(135deg,#fff 0%,#cbd5e1 58%,#8b98ac 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.verified{color:var(--sky);font-size:19px;filter:drop-shadow(0 0 8px rgba(56,189,248,.45))}
+.handle-row{display:inline-flex;align-items:center;gap:8px}
+.handle{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
+.copy-btn{background:var(--surface);border:1px solid var(--border);color:var(--faint);width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:11px;display:grid;place-items:center;transition:.25s}
+.copy-btn:hover{color:var(--sky);border-color:var(--border-hi)}
+.copy-btn.done{color:var(--emerald)}
 
-        .mac-dot { width: 12px; height: 12px; border-radius: 50%; }
-        .mac-dot.red { background-color: #ff5f56; }
-        .mac-dot.yellow { background-color: #ffbd2e; }
-        .mac-dot.green { background-color: #27c93f; }
+.quick{display:flex;gap:11px;margin-bottom:22px}
+.qbtn{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;text-decoration:none;transition:transform .3s var(--ease),border-color .3s,background .3s,color .3s}
+.qbtn:hover{transform:translateY(-4px);border-color:var(--border-hi);background:var(--surface-2)}
+.qbtn.tg:hover{color:var(--sky)}.qbtn.fb:hover{color:#60a5fa}.qbtn.gh:hover{color:#fff}
 
-        .terminal-title {
-            margin-left: auto;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: #64748b;
-        }
+.tagline{font-size:14.5px;line-height:1.65;color:var(--muted);margin-bottom:22px}
+.tagline .serif{font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;color:#e2e8f0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:13px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .3s var(--ease),box-shadow .3s,background .3s,border-color .3s}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:var(--grad);color:#05101c;box-shadow:0 10px 28px -12px rgba(56,189,248,.6)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 16px 38px -12px rgba(56,189,248,.7)}
+.btn.ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn.ghost:hover{transform:translateY(-3px);border-color:var(--border-hi);background:var(--surface-2)}
+.btn.bounce{animation:bounce .45s var(--ease)}
+@keyframes bounce{0%{transform:scale(1)}30%{transform:scale(.88)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
 
-        .terminal-body {
-            padding: 20px;
-            min-height: 195px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
-            color: #00ff41;
-            line-height: 1.8;
-            white-space: pre-wrap;
-        }
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{text-align:center;padding:18px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);transition:transform .3s var(--ease),border-color .3s}
+.stat:hover{transform:translateY(-4px);border-color:var(--border-hi)}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:10.5px;color:var(--muted);margin-top:4px;font-weight:500}
 
-        /* ===================================================
-           2. MAIN CONTENT (SLOW 1.5s FADE-IN AFTER DARKNESS)
-           =================================================== */
-        #main-content {
-            display: none;
-            opacity: 0;
-            max-width: 580px;
-            margin: 0 auto;
-            padding: 44px 22px 48px 22px;
-            transition: opacity 1.5s ease-in;
-        }
+/* ===== LINK CARDS ===== */
+.links{display:flex;flex-direction:column;gap:12px}
+.link-card{position:relative;display:flex;align-items:center;gap:15px;padding:16px 18px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);text-decoration:none;color:var(--text);transition:transform .35s var(--ease),border-color .35s,background .35s}
+.link-card:hover{transform:translateY(-3px);border-color:var(--border-hi);background:var(--surface-2)}
+.lc-icon{flex-shrink:0;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--ic-bg,rgba(56,189,248,.14));color:var(--ic,var(--sky))}
+.lc-text{flex:1;min-width:0}
+.lc-title{font-weight:700;font-size:15.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.lc-sub{font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-arrow{flex-shrink:0;color:var(--faint);font-size:14px;transition:transform .35s var(--ease),color .35s}
+.link-card:hover .lc-arrow{transform:translateX(5px);color:var(--text)}
+.pill{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.pill.live{background:rgba(52,211,153,.14);color:var(--emerald);display:inline-flex;align-items:center;gap:5px}
+.pill.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
 
-        /* Top Left-Aligned Brand Section */
-        .hero-section {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left;
-            margin-bottom: 38px;
-        }
+/* ===== TECH BADGES ===== */
+.tech{display:flex;flex-wrap:wrap;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:13px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:13.5px;cursor:pointer;user-select:none;transition:transform .3s var(--ease),border-color .3s,background .3s,box-shadow .3s}
+.badge i{font-size:17px;color:var(--bc,var(--sky))}
+.badge:hover{border-color:var(--border-hi);background:var(--surface-2);transform:translateY(-3px)}
+.badge:active{transform:scale(.92)}
+.badge.bounce{animation:bounce .45s var(--ease)}
+.badge.lit{border-color:var(--bc);box-shadow:0 8px 24px -10px var(--bc)}
 
-        .channel-logo {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid rgba(255, 255, 255, 0.15);
-            background-color: #050505;
-            margin-bottom: 14px;
-        }
+/* ===== BENTO ===== */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feat{padding:20px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);transition:transform .35s var(--ease),border-color .35s,background .35s}
+.feat:hover{transform:translateY(-4px);border-color:var(--border-hi);background:var(--surface-2)}
+.feat.wide{grid-column:span 2}
+.feat-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:13px;background:var(--fc-bg,rgba(56,189,248,.14));color:var(--fc,var(--sky))}
+.feat-t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px}
+.feat-d{font-size:13px;line-height:1.55;color:var(--muted)}
 
-        .channel-name {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 55%, #64748b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: #94a3b8;
-            margin-bottom: 14px;
-        }
+/* ===== VISION ===== */
+.vision{padding:26px 22px;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(160deg,rgba(56,189,248,.07),rgba(167,139,250,.05));text-align:center}
+.vision-quote{font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;line-height:1.5;color:#eef2f8;margin-bottom:12px}
+.vision-quote b{font-style:normal;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.vision-sub{font-size:13.5px;color:var(--muted);line-height:1.6;max-width:440px;margin:0 auto}
 
-        /* 3 Small Circular Transparent Buttons with Sky-Blue Icons */
-        .top-round-buttons {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+/* ===== FAQ ===== */
+.faq{display:flex;flex-direction:column;gap:10px}
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-sm);overflow:hidden;transition:border-color .3s}
+.qa.open{border-color:var(--border-hi)}
+.qa-q{width:100%;text-align:left;background:none;border:none;color:var(--text);font-family:inherit;font-weight:600;font-size:14px;padding:16px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qa-q i{color:var(--sky);font-size:13px;transition:transform .35s var(--ease);flex-shrink:0}
+.qa.open .qa-q i{transform:rotate(45deg)}
+.qa-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.qa-a p{padding:0 18px 16px;font-size:13px;line-height:1.6;color:var(--muted)}
 
-        .round-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: transparent;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: #38bdf8;
-            font-size: 15px;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
-        }
+/* ===== CTA BAND ===== */
+.cta-band{margin-top:44px;padding:34px 24px;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,rgba(56,189,248,.11),rgba(167,139,250,.09));text-align:center}
+.cta-band h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+.cta-band p{font-size:13.5px;color:var(--muted);margin-bottom:20px}
+.cta-band .btn{margin:0 auto}
 
-        .round-btn:hover {
-            border-color: #38bdf8;
-            background: rgba(56, 189, 248, 0.1);
-        }
+/* ===== FOOTER ===== */
+footer{margin-top:40px;padding-top:26px;border-top:1px solid var(--border);text-align:center}
+.foot-icons{display:flex;justify-content:center;gap:11px;margin-bottom:16px}
+.foot-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--text)}
+.foot-sub{font-size:11px;color:var(--faint);margin-top:6px;font-family:'JetBrains Mono',monospace}
 
-        /* ===================================================
-           3. COMMUNITY SECTION (SHORT 1-2 LINE SENTENCES)
-           =================================================== */
-        .community-section {
-            text-align: left;
-            margin-bottom: 36px;
-        }
+#toTop{position:fixed;right:18px;bottom:18px;z-index:50;width:46px;height:46px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border-hi);color:var(--text);font-size:16px;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:.35s var(--ease)}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{background:var(--grad);color:#05101c;border-color:transparent}
 
-        .section-heading {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 25px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: -0.02em;
-            margin-bottom: 14px;
-        }
-
-        .community-lines {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .short-line {
-            font-size: 14.5px;
-            line-height: 1.6;
-            color: #94a3b8;
-        }
-
-        .fw-white { font-weight: 700; color: #f8fafc; }
-        .c-sky { font-weight: 600; color: #38bdf8; }
-        .c-emerald { font-weight: 600; color: #34d399; }
-        .c-violet { font-weight: 600; color: #a78bfa; }
-        .c-amber { font-weight: 600; color: #fbbf24; }
-
-        .serif-word {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-style: italic;
-            font-size: 17px;
-            color: #e2e8f0;
-        }
-
-        /* ===================================================
-           4. ABOUT ME SECTION
-           =================================================== */
-        .about-section {
-            text-align: left;
-            margin-bottom: 40px;
-        }
-
-        .about-list {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13.5px;
-            margin-bottom: 16px;
-        }
-
-        .about-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .about-label {
-            color: #94a3b8;
-            font-weight: 500;
-        }
-
-        .val-age {
-            color: #38bdf8;
-            font-weight: 600;
-        }
-
-        .val-admin {
-            color: #a78bfa;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .val-skill {
-            color: #f87171;
-            font-weight: 600;
-            background: rgba(248, 113, 113, 0.1);
-            padding: 1px 7px;
-            border-radius: 4px;
-            font-size: 12.5px;
-        }
-
-        /* Green "Learn & Earn & Enjoy" */
-        .motto-line {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: #22c55e;
-            letter-spacing: 0.4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .motto-amp {
-            color: #4ade80;
-            font-family: 'Instrument Serif', serif;
-            font-style: italic;
-            font-size: 18px;
-            font-weight: 400;
-        }
-
-        /* ===================================================
-           5. SMALL COMPACT LEFT-ALIGNED ENDING LINKS
-           =================================================== */
-        .ending-links {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 8px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .ending-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12.5px;
-            color: #94a3b8;
-            line-height: 1.4;
-        }
-
-        .ending-item i {
-            color: #38bdf8;
-            font-size: 13px;
-            width: 15px;
-            text-align: center;
-        }
-
-        .click-here-link {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11.5px;
-            font-weight: 600;
-            color: #38bdf8;
-            text-decoration: none;
-            margin-left: 2px;
-            transition: opacity 0.2s ease;
-        }
-
-        .click-here-link:hover {
-            opacity: 0.8;
-            text-decoration: underline;
-        }
-    </style>
+@media(max-width:440px){
+  .wrap{padding:0 15px}
+  .name{font-size:26px}
+  .logo-box{width:72px;height:72px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:1fr}
+  .feat.wide{grid-column:span 1}
+  .vision-quote{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-    <!-- 1. TERMINAL PRELOADER (Original Smooth Timing & Fade-to-Black Transition) -->
-    <div id="preloader">
-        <div class="terminal-window" id="term-window">
-            <div class="terminal-header">
-                <div class="mac-dot red"></div>
-                <div class="mac-dot yellow"></div>
-                <div class="mac-dot green"></div>
-                <span class="terminal-title">root@all-in-one:~</span>
-            </div>
-            <div class="terminal-body" id="term-text"></div>
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="term" id="term">
+    <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">parvez@all-in-one:~</span></div>
+    <div class="term-body" id="termBody"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero reveal">
+    <div class="brand">
+      <div class="logo-box">
+        <img class="logo" src="tg-pic.jpg" alt="All In One"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%230a0c11%22/><text x=%2260%22 y=%2278%22 font-family=%22sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23f4f6fb%22 text-anchor=%22middle%22>A</text></svg>'">
+        <span class="status-dot" title="Online"></span>
+      </div>
+      <div class="brand-text">
+        <div class="name-row"><h1 class="name">All In One</h1><i class="fa-solid fa-circle-check verified" title="Verified"></i></div>
+        <div class="handle-row">
+          <span class="handle">@Parvezhacker</span>
+          <button class="copy-btn" id="copyBtn" aria-label="Copy handle"><i class="fa-regular fa-copy"></i></button>
         </div>
+      </div>
     </div>
 
-    <!-- 2. MAIN WEBSITE -->
-    <main id="main-content">
-        
-        <!-- Left-Aligned Logo, Silver Name & 3 Round Sky-Blue Icon Buttons -->
-        <section class="hero-section">
-            <img 
-                src="tg-pic.jpg" 
-                alt="All In One Logo" 
-                class="channel-logo"
-                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23050505%22/><path d=%22M50 22 L32 62 L40 62 L50 38 L60 62 L68 62 Z%22 fill=%22%23ffffff%22/><path d=%22M38 53 L64 42%22 stroke=%22%2338bdf8%22 stroke-width=%224%22 stroke-linecap=%22round%22/><text x=%2250%22 y=%2278%22 font-family=%22sans-serif%22 font-size=%228.5%22 font-weight=%22bold%22 fill=%22%23ffffff%22 text-anchor=%22middle%22 letter-spacing=%221.2%22>ALL IN ONE</text></svg>';"
-            >
+    <nav class="quick" aria-label="Social">
+      <a class="qbtn tg" href="https://t.me/all_in_one_63" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      <a class="qbtn fb" href="https://www.facebook.com/share/1Bj3Q5M2VH/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a class="qbtn gh" href="https://github.com/alm04190-gif" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    </nav>
 
-            <h1 class="channel-name">All In One</h1>
+    <p class="tagline">Giveaways, tech news, bots & everything worth sharing — <span class="serif">all in one place.</span></p>
+    <div class="cta-row">
+      <a class="btn primary js-bounce" href="https://t.me/all_in_one_63" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram-plane"></i> Join Channel</a>
+      <a class="btn ghost js-bounce" href="https://t.me/Parvezhacker" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+    </div>
+  </section>
 
-            <div class="top-round-buttons">
-                <a href="https://t.me/all_in_one_63" target="_blank" rel="noopener noreferrer" class="round-btn" aria-label="Telegram">
-                    <i class="fab fa-telegram-plane"></i>
-                </a>
-                <a href="https://www.facebook.com/share/1Bj3Q5M2VH/" target="_blank" rel="noopener noreferrer" class="round-btn" aria-label="Facebook">
-                    <i class="fab fa-facebook-f"></i>
-                </a>
-                <a href="https://github.com/alm04190-gif?tab=overview&from=2026-10-01&to=2026-10-31" target="_blank" rel="noopener noreferrer" class="round-btn" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-        </section>
+  <!-- STATS -->
+  <section class="sec reveal">
+    <div class="stats">
+      <div class="stat"><div class="stat-num" data-target="5000" data-suffix="+">0</div><div class="stat-lbl">Members</div></div>
+      <div class="stat"><div class="stat-num" data-target="120" data-suffix="+">0</div><div class="stat-lbl">Giveaways</div></div>
+      <div class="stat"><div class="stat-num" data-target="25" data-suffix="+">0</div><div class="stat-lbl">Projects</div></div>
+      <div class="stat"><div class="stat-num" data-target="24" data-suffix="/7">0</div><div class="stat-lbl">Active</div></div>
+    </div>
+  </section>
 
-        <!-- Community Section (Short 1-2 Line Sentences Ending with a Dot) -->
-        <section class="community-section">
-            <h2 class="section-heading">Community</h2>
-            <div class="community-lines">
-                <p class="short-line">
-                    <span class="fw-white">People learn from failure</span>, so start today even if you know <span class="c-sky">nothing</span>.
-                </p>
-                <p class="short-line">
-                    Every small mistake builds <span class="c-emerald">real experience</span> and makes you <span class="serif-word">stronger</span>.
-                </p>
-                <p class="short-line">
-                    Stay curious and <span class="fw-white">upgrade your skills</span> every single day with <span class="c-violet">discipline</span>.
-                </p>
-                <p class="short-line">
-                    Grow faster together with our <span class="c-amber">community</span> and never stop <span class="serif-word">exploring</span>.
-                </p>
-            </div>
-        </section>
+  <!-- LINKS -->
+  <section class="sec reveal">
+    <div class="sec-head"><span class="sec-no">01</span><span class="sec-title">Links</span><span class="line"></span></div>
+    <div class="links">
+      <a class="link-card" href="https://t.me/all_in_one_63" target="_blank" rel="noopener noreferrer">
+        <span class="lc-icon" style="--ic-bg:rgba(56,189,248,.14);--ic:var(--sky)"><i class="fab fa-telegram-plane"></i></span>
+        <span class="lc-text"><span class="lc-title">All In One Channel <span class="pill live">LIVE</span></span><span class="lc-sub">Main Telegram — giveaways & daily tech news</span></span>
+        <i class="fa-solid fa-arrow-right lc-arrow"></i>
+      </a>
+      <a class="link-card" href="https://github.com/alm04190-gif" target="_blank" rel="noopener noreferrer">
+        <span class="lc-icon" style="--ic-bg:rgba(255,255,255,.08);--ic:#fff"><i class="fab fa-github"></i></span>
+        <span class="lc-text"><span class="lc-title">GitHub</span><span class="lc-sub">@alm04190-gif · projects & open source</span></span>
+        <i class="fa-solid fa-arrow-right lc-arrow"></i>
+      </a>
+      <a class="link-card" href="https://www.facebook.com/share/1Bj3Q5M2VH/" target="_blank" rel="noopener noreferrer">
+        <span class="lc-icon" style="--ic-bg:rgba(96,165,250,.14);--ic:#60a5fa"><i class="fab fa-facebook-f"></i></span>
+        <span class="lc-text"><span class="lc-title">Facebook</span><span class="lc-sub">Follow & stay connected</span></span>
+        <i class="fa-solid fa-arrow-right lc-arrow"></i>
+      </a>
+      <a class="link-card" href="https://t.me/Parvezhacker" target="_blank" rel="noopener noreferrer">
+        <span class="lc-icon" style="--ic-bg:rgba(167,139,250,.14);--ic:var(--violet)"><i class="fa-solid fa-user-shield"></i></span>
+        <span class="lc-text"><span class="lc-title">Contact Admin</span><span class="lc-sub">Message @Parvezhacker directly</span></span>
+        <i class="fa-solid fa-arrow-right lc-arrow"></i>
+      </a>
+    </div>
+  </section>
 
-        <!-- About Me Section -->
-        <section class="about-section">
-            <h2 class="section-heading">About Me</h2>
-            
-            <div class="about-list">
-                <div class="about-item">
-                    <span class="about-label">Age :</span>
-                    <span class="val-age">21</span>
-                </div>
-                <div class="about-item">
-                    <span class="about-label">Admin ID :</span>
-                    <a href="https://t.me/Parvezhacker" target="_blank" rel="noopener noreferrer" class="val-admin">@Parvezhacker</a>
-                </div>
-                <div class="about-item">
-                    <span class="about-label">Skill :</span>
-                    <span class="val-skill">No Found</span>
-                </div>
-            </div>
+  <!-- TECH -->
+  <section class="sec reveal">
+    <div class="sec-head"><span class="sec-no">02</span><span class="sec-title">Tech Stack</span><span class="line"></span></div>
+    <div class="tech" id="tech">
+      <span class="badge" style="--bc:#3776ab"><i class="fab fa-python"></i> Python</span>
+      <span class="badge" style="--bc:#f7df1e"><i class="fab fa-js"></i> JavaScript</span>
+      <span class="badge" style="--bc:#e34f26"><i class="fab fa-html5"></i> HTML5</span>
+      <span class="badge" style="--bc:#2965f1"><i class="fab fa-css3-alt"></i> CSS3</span>
+      <span class="badge" style="--bc:#68a063"><i class="fab fa-node-js"></i> Node.js</span>
+      <span class="badge" style="--bc:#f1502f"><i class="fab fa-git-alt"></i> Git</span>
+      <span class="badge" style="--bc:#fcc624"><i class="fab fa-linux"></i> Linux</span>
+      <span class="badge" style="--bc:#38bdf8"><i class="fa-solid fa-robot"></i> Bot API</span>
+      <span class="badge" style="--bc:#4eaa25"><i class="fa-solid fa-terminal"></i> Bash</span>
+      <span class="badge" style="--bc:#00758f"><i class="fa-solid fa-database"></i> MySQL</span>
+    </div>
+  </section>
 
-            <!-- Green "Learn & Earn & Enjoy" -->
-            <div class="motto-line">
-                <span>Learn</span>
-                <span class="motto-amp">&amp;</span>
-                <span>Earn</span>
-                <span class="motto-amp">&amp;</span>
-                <span>Enjoy</span>
-            </div>
-        </section>
+  <!-- WHAT I DO -->
+  <section class="sec reveal">
+    <div class="sec-head"><span class="sec-no">03</span><span class="sec-title">What I Do</span><span class="line"></span></div>
+    <div class="bento">
+      <div class="feat"><div class="feat-ic" style="--fc-bg:rgba(56,189,248,.14);--fc:var(--sky)"><i class="fa-solid fa-robot"></i></div><div class="feat-t">Telegram Bots</div><div class="feat-d">Automation & custom bots that make life easier.</div></div>
+      <div class="feat"><div class="feat-ic" style="--fc-bg:rgba(167,139,250,.14);--fc:var(--violet)"><i class="fa-solid fa-code"></i></div><div class="feat-t">Web Development</div><div class="feat-d">Clean, fast & modern web experiences.</div></div>
+      <div class="feat wide"><div class="feat-ic" style="--fc-bg:rgba(52,211,153,.14);--fc:var(--emerald)"><i class="fa-solid fa-gift"></i></div><div class="feat-t">Giveaways & Community</div><div class="feat-d">A growing community with real giveaways, honest tech news, and people learning together.</div></div>
+    </div>
+  </section>
 
-        <!-- Small Compact Left-Aligned Ending Section -->
-        <footer class="ending-links">
-            <div class="ending-item">
-                <i class="fab fa-telegram-plane"></i>
-                <span>Join our main channel —</span>
-                <a href="https://t.me/all_in_one_63" target="_blank" rel="noopener noreferrer" class="click-here-link">Click Here</a>
-            </div>
+  <!-- VISION -->
+  <section class="sec reveal">
+    <div class="sec-head"><span class="sec-no">04</span><span class="sec-title">The Vision</span><span class="line"></span></div>
+    <div class="vision">
+      <p class="vision-quote">“Everything that matters — <b>all in one place.</b>”</p>
+      <p class="vision-sub">No noise, no scattered links. Real giveaways, useful tech news, and a community that actually grows together. Start today, even if you know nothing — every small step builds something bigger.</p>
+    </div>
+  </section>
 
-            <div class="ending-item">
-                <i class="fab fa-github"></i>
-                <span>Explore our GitHub —</span>
-                <a href="https://github.com/alm04190-gif?tab=overview&from=2026-10-01&to=2026-10-31" target="_blank" rel="noopener noreferrer" class="click-here-link">Click Here</a>
-            </div>
+  <!-- FAQ -->
+  <section class="sec reveal">
+    <div class="sec-head"><span class="sec-no">05</span><span class="sec-title">FAQ</span><span class="line"></span></div>
+    <div class="faq" id="faq">
+      <div class="qa"><button class="qa-q">What is All In One? <i class="fa-solid fa-plus"></i></button><div class="qa-a"><p>A community hub for giveaways, daily tech news, bots and learning — everything worth sharing, in one place.</p></div></div>
+      <div class="qa"><button class="qa-q">How do I join the giveaways? <i class="fa-solid fa-plus"></i></button><div class="qa-a"><p>Just join the Telegram channel and follow the pinned giveaway post. Simple and completely free.</p></div></div>
+      <div class="qa"><button class="qa-q">Is everything free? <i class="fa-solid fa-plus"></i></button><div class="qa-a"><p>Yes — the channel, the news and the giveaways are all free to join and take part in.</p></div></div>
+      <div class="qa"><button class="qa-q">How can I reach the admin? <i class="fa-solid fa-plus"></i></button><div class="qa-a"><p>DM @Parvezhacker on Telegram anytime — happy to help.</p></div></div>
+    </div>
+  </section>
 
-            <div class="ending-item">
-                <i class="fab fa-facebook-f"></i>
-                <span>Connect on Facebook —</span>
-                <a href="https://www.facebook.com/share/1Bj3Q5M2VH/" target="_blank" rel="noopener noreferrer" class="click-here-link">Click Here</a>
-            </div>
+  <!-- CTA -->
+  <section class="cta-band reveal">
+    <h3>Ready to join?</h3>
+    <p>Jump into the community and never miss a giveaway again.</p>
+    <a class="btn primary js-bounce" href="https://t.me/all_in_one_63" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram-plane"></i> Join All In One</a>
+  </section>
 
-            <div class="ending-item">
-                <i class="fas fa-user-shield"></i>
-                <span>Contact Admin —</span>
-                <a href="https://t.me/Parvezhacker" target="_blank" rel="noopener noreferrer" class="click-here-link">Click Here</a>
-            </div>
-        </footer>
+  <!-- FOOTER -->
+  <footer class="reveal">
+    <div class="foot-icons">
+      <a class="qbtn tg" href="https://t.me/all_in_one_63" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      <a class="qbtn fb" href="https://www.facebook.com/share/1Bj3Q5M2VH/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a class="qbtn gh" href="https://github.com/alm04190-gif" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+    <p class="foot-name">All In One · Parvez</p>
+    <p class="foot-sub">© 2026 — all in one place</p>
+  </footer>
 
-    </main>
+</div>
+</main>
 
-    <script>
-        // Original Smooth Live-Typing Terminal + Fade-to-Black + Slow Fade-In Transition
-        const termText = document.getElementById('term-text');
-        const termWindow = document.getElementById('term-window');
-        
-        const commands = [
-            "[root@system ~]# ./initialize_profile.sh\n",
-            "[*] Loading system components...\n",
-            "[*] Connecting to database...\n",
-            "[*] Verifying community nodes...\n",
-            "[+] Access Granted. Welcome to All In One."
-        ];
+<button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-        async function liveTypeTerminal() {
-            setTimeout(() => {
-                termWindow.classList.add('show-terminal');
-            }, 100);
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-            await new Promise(r => setTimeout(r, 600));
+  const termBody=document.getElementById('termBody'),term=document.getElementById('term');
+  const lines=["$ ./boot --profile parvez\n","[*] loading modules ........ ok\n","[*] syncing channels ....... ok\n","[*] verifying identity ..... ok\n","[+] welcome to All In One"];
+  async function boot(){
+    setTimeout(()=>term.classList.add('show'),70);
+    await sleep(reduce?0:460);
+    for(let i=0;i<lines.length;i++){
+      const s=document.createElement('span');
+      if(i===lines.length-1){s.style.color='#38bdf8';s.style.fontWeight='600';}
+      termBody.appendChild(s);const t=lines[i];
+      if(reduce)s.textContent=t;else for(let j=0;j<t.length;j++){s.textContent+=t.charAt(j);await sleep(10);}
+      await sleep(reduce?0:110);
+    }
+    const c=document.createElement('span');c.className='cursor';termBody.appendChild(c);
+    await sleep(reduce?120:460);
+    const pre=document.getElementById('preloader');pre.style.opacity='0';
+    setTimeout(()=>{pre.style.display='none';start();},reduce?0:600);
+  }
 
-            for (let i = 0; i < commands.length; i++) {
-                let lineText = commands[i];
-                let lineSpan = document.createElement('span');
-                
-                if (i === commands.length - 1) {
-                    lineSpan.style.color = "#38bdf8";
-                    lineSpan.style.fontWeight = "600";
-                }
-                
-                termText.appendChild(lineSpan);
+  function start(){
+    document.getElementById('main').style.opacity='1';
+    const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    const cio=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){count(e.target);cio.unobserve(e.target);}}),{threshold:.5});
+    document.querySelectorAll('.stat-num').forEach(el=>cio.observe(el));
+  }
 
-                for (let j = 0; j < lineText.length; j++) {
-                    lineSpan.innerHTML += lineText.charAt(j);
-                    await new Promise(r => setTimeout(r, 15));
-                }
-                
-                await new Promise(r => setTimeout(r, 150));
-            }
+  function count(el){
+    const target=+el.dataset.target,suf=el.dataset.suffix||'',dur=1300,t0=performance.now();
+    if(reduce){el.textContent=target+suf;return;}
+    function step(now){const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e)+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
 
-            // Wait 600ms, then fade out preloader to black (0.8s)
-            await new Promise(r => setTimeout(r, 600));
-            document.getElementById('preloader').style.opacity = '0';
-            
-            // After screen turns dark, slowly fade in the website (1.5s)
-            setTimeout(() => {
-                document.getElementById('preloader').style.display = 'none';
-                const mainContent = document.getElementById('main-content');
-                mainContent.style.display = 'block';
-                setTimeout(() => mainContent.style.opacity = '1', 50);
-            }, 800);
-        }
+  const copyBtn=document.getElementById('copyBtn');
+  copyBtn&&copyBtn.addEventListener('click',()=>{
+    try{navigator.clipboard&&navigator.clipboard.writeText('@Parvezhacker');}catch(e){}
+    copyBtn.classList.add('done');copyBtn.innerHTML='<i class="fa-solid fa-check"></i>';
+    setTimeout(()=>{copyBtn.classList.remove('done');copyBtn.innerHTML='<i class="fa-regular fa-copy"></i>';},1500);
+  });
 
-        window.onload = liveTypeTerminal;
-    </script>
+  document.querySelectorAll('#tech .badge').forEach(b=>{
+    b.addEventListener('click',()=>{b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');b.classList.toggle('lit');});
+  });
+  document.querySelectorAll('.js-bounce').forEach(b=>{
+    b.addEventListener('click',()=>{b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');});
+  });
+
+  document.querySelectorAll('#faq .qa-q').forEach(q=>{
+    q.addEventListener('click',()=>{
+      const qa=q.parentElement,a=qa.querySelector('.qa-a'),open=qa.classList.contains('open');
+      document.querySelectorAll('#faq .qa').forEach(x=>{x.classList.remove('open');x.querySelector('.qa-a').style.maxHeight=null;});
+      if(!open){qa.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+    });
+  });
+
+  const toTop=document.getElementById('toTop');
+  addEventListener('scroll',()=>{toTop.classList.toggle('show',scrollY>500);},{passive:true});
+  toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+  addEventListener('load',boot);
+})();
+</script>
 </body>
 </html>
